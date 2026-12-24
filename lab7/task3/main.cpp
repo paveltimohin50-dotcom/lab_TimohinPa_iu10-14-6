@@ -1,7 +1,7 @@
 #include <iostream>
 #include <iomanip>
 #include <chrono>
-#include <fstream>
+#include <random>
 using namespace std;
 
 void change(int& a, int& b)
@@ -56,19 +56,15 @@ int main()
 {
     const int limit = 20000;
     const int sizes[] = {1000, 5000, limit};
-    int mas[limit] = {}, a[limit], b[limit];
-    ifstream in("lab7f_in.txt");
-    if (!in) return 1;
-    int count = 0;
-    in >> count;
-    if (count != limit) return 1;
-    for (int i = 0; i < limit; i++) in >> mas[i];
+    int a[limit], b[limit];
+    mt19937 gen(42);
+    uniform_int_distribution<int> dist(0, 1000000);
 
     cout << fixed << setprecision(3) << boolalpha;
     for (int n : sizes) {
         for (int i = 0; i < n; i++) {
-            a[i] = mas[i];
-            b[i] = mas[i];
+            a[i] = dist(gen);
+            b[i] = a[i];
         }
 
         auto start = chrono::steady_clock::now();

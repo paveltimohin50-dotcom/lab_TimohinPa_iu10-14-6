@@ -10,8 +10,3 @@ add_executable(lab7_task3 main.cpp)
 if(MSVC)
     target_compile_options(lab7_task3 PRIVATE /utf-8)
 endif()
-
-configure_file(lab7f_in.txt "${CMAKE_BINARY_DIR}/lab7f_in.txt" COPYONLY)
-foreach(config IN LISTS CMAKE_CONFIGURATION_TYPES)
-    configure_file(lab7f_in.txt "${CMAKE_BINARY_DIR}/${config}/lab7f_in.txt" COPYONLY)
-endforeach()
