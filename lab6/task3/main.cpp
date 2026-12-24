@@ -5,7 +5,6 @@
 #include <iostream>
 using namespace std;
 
-// Соединяем строки с числами, пропуская комментарии.
 QString readData(QTextStream& in)
 {
     QString data;

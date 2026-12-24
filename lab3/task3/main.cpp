@@ -16,7 +16,6 @@ void sineIntegralSeries(double x, double epsilon, long double &value,
         const long double nextOdd = odd + 2.0L;
         term *= -xSquared * odd / (nextOdd * nextOdd * (odd + 1.0L));
 
-        // После этого порога модули последующих членов убывают.
         if (odd + 1 >= fabs(x) && fabs(term) <= epsilon / 2)
             return;
 

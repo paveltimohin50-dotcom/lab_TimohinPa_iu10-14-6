@@ -23,7 +23,6 @@ void quickSort(int mas[], int left, int right)
             }
         }
         change(mas[k], mas[right]);
-        // Рекурсивный вызов только для меньшей части.
         if (k - left < right - k) {
             quickSort(mas, left, k - 1);
             left = k + 1;
